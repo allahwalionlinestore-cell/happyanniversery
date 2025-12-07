@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary Ali Raza & Muqaddas Ali</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Password Screen */
+        .password-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .password-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 500px;
+            width: 90%;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .password-container h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff69b4;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+        
+        .password-container p {
+            margin-bottom: 25px;
+            color: #ddd;
+            font-size: 1.1rem;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            outline: none;
+        }
+        
+        .password-input:focus {
+            border-color: #ff69b4;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+        }
+        
+        .password-btn {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            letter-spacing: 1px;
+        }
+        
+        .password-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.3);
+        }
+        
+        .password-btn:active {
+            transform: translateY(0);
+        }
+        
+        .error-message {
+            color: #ff6b6b;
+            margin-top: 15px;
+            display: none;
+            font-weight: bold;
+        }
+        
+        /* Main Website - Hidden initially */
+        .main-website {
+            display: none;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0c0c0c;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Background Animation */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #533483);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.7);
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            opacity: 0;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            z-index: 1;
+            position: relative;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 0 30px;
+        }
+        
+        .couple-names {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5.5rem;
+            color: #ff69b4;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.7);
+            animation: glow 2s infinite alternate;
+            line-height: 1.2;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255, 105, 180, 0.7); }
+            to { text-shadow: 0 0 20px rgba(255, 105, 180, 0.9), 0 0 30px rgba(255, 105, 180, 0.6), 0 0 40px rgba(255, 105, 180, 0.4); }
+        }
+        
+        .anniversary-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #ffd700;
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 30px;
+            border-radius: 15px;
+            display: inline-block;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #aaa;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 70px;
+            margin-top: 30px;
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 35px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(to right, transparent, #ff69b4, transparent);
+        }
+        
+        /* Photo Gallery */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .photo-frame {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s;
+            height: 280px;
+            position: relative;
+        }
+        
+        .photo-frame:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 35px rgba(255, 105, 180, 0.4);
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+        
+        .photo-frame:hover img {
+            transform: scale(1.2);
+        }
+        
+        .photo-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 15px;
+            text-align: center;
+            font-size: 1.3rem;
+            color: #ffd700;
+            font-weight: bold;
+        }
+        
+        /* Poetry Section */
+        .poetry-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            font-size: 1.2rem;
+        }
+        
+        .poem {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 8px solid #ff69b4;
+            position: relative;
+            transition: transform 0.3s;
+        }
+        
+        .poem:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 105, 180, 0.1);
+        }
+        
+        .poem-title {
+            font-family: 'Playfair Display', serif;
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        /* Prayers Section */
+        .prayers-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .prayer {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prayer:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 105, 180, 0.15);
+        }
+        
+        .prayer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #ff69b4, #ffd700);
+        }
+        
+        .prayer i {
+            font-size: 3rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+        
+        /* Love Story Section */
+        .love-story {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 105, 180, 0.1);
+            border-radius: 20px;
+            margin-top: 30px;
+            border: 2px solid rgba(255, 105, 180, 0.2);
+        }
+        
+        .love-story h3 {
+            font-size: 2.2rem;
+            color: #ffd700;
+            margin-bottom: 25px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .couple-details {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .person {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 20px;
+            width: 250px;
+            transition: transform 0.3s;
+        }
+        
+        .person:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .person i {
+            font-size: 3rem;
+            color: #ff69b4;
+            margin-bottom: 15px;
+        }
+        
+        /* Surprises Section */
+        .surprises-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .surprise {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .surprise:hover {
+            background: rgba(255, 105, 180, 0.2);
+            transform: translateY(-12px);
+        }
+        
+        .surprise-content {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed rgba(255, 255, 255, 0.2);
+            animation: fadeIn 0.5s;
+        }
+        
+        .surprise.active .surprise-content {
+            display: block;
+        }
+        
+        .surprise i {
+            font-size: 3rem;
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+        
+        /* Audio Player Styles */
+        .audio-player {
+            width: 100%;
+            margin-top: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px;
+        }
+        
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .play-btn {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #ff69b4, #ffd700);
+            width: 0%;
+            transition: width 0.1s;
+        }
+        
+        .time-display {
+            font-size: 0.9rem;
+            color: #aaa;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* Video Player Styles */
+        .video-container {
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .video-container video {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 0 40px;
+            margin-top: 70px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .heart-beat {
+            color: #ff69b4;
+            font-size: 3rem;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.4); }
+            10% { transform: scale(1.2); }
+            15% { transform: scale(1.5); }
+            50% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        .final-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin: 30px 0;
+            color: #ffd700;
+            line-height: 1.4;
+        }
+        
+        .password-hint {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #888;
+            font-style: italic;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .couple-names {
+                font-size: 4.5rem;
+            }
+            
+            .anniversary-text {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .couple-names {
+                font-size: 3.5rem;
+            }
+            
+            .anniversary-text {
+                font-size: 1.6rem;
+                padding: 12px 20px;
+            }
+            
+            .section {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .photo-gallery, .poetry-container, .prayers-container, .surprises-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .couple-details {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .couple-names {
+                font-size: 2.8rem;
+            }
+            
+            .anniversary-text {
+                font-size: 1.4rem;
+            }
+            
+            .final-message {
+                font-size: 2rem;
+            }
+            
+            .password-container {
+                padding: 30px 20px;
+            }
+            
+            .password-container h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Password Screen -->
+    <div class="password-screen" id="passwordScreen">
+        <div class="password-container">
+            <h1>Ali Raza & Muqaddas Ali</h1>
+            <p>Welcome to their special Anniversary Celebration!</p>
+            <p style="color: #ffd700; font-size: 1.1rem; margin-bottom: 30px;">This website is password protected. Please enter the secret password to continue.</p>
+            
+            <input type="password" class="password-input" id="passwordInput" placeholder="Enter the secret password" autocomplete="off">
+            <button class="password-btn" onclick="checkPassword()">Enter Anniversary Website</button>
+            
+            <div class="error-message" id="errorMessage">
+                Incorrect password! Please try again.
+            </div>
+            
+            <div style="margin-top: 30px; color: #aaa; font-size: 0.9rem;">
+                <i class="fas fa-lock"></i> Protected Content
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Website -->
+    <div class="main-website" id="mainWebsite">
+        <!-- Background Animation -->
+        <div class="background-animation"></div>
+        
+        <!-- Floating Hearts -->
+        <div class="floating-hearts" id="heartsContainer"></div>
+        
+        <!-- Main Container -->
+        <div class="container">
+            <header>
+                <h1 class="couple-names">Ali Raza & Muqaddas Ali</h1>
+                <div class="anniversary-text">Happy Wedding Anniversary</div>
+                <p class="subtitle">Celebrating the beautiful journey of two hearts that became one. May your love continue to grow with each passing year.</p>
+            </header>
+            
+            <div class="main-content">
+                <!-- Love Story Section -->
+                <section class="section">
+                    <h2 class="section-title">Our Beautiful Journey</h2>
+                    <div class="love-story">
+                        <h3>A Match Made in Heaven</h3>
+                        <p style="font-size: 1.3rem; max-width: 900px; margin: 0 auto;">When Ali Raza met Muqaddas Ali, it was the beginning of a love story written in the stars. Their journey together has been filled with love, laughter, and countless beautiful memories. Today, we celebrate the bond that has grown stronger with each passing day.</p>
+                        
+                        <div class="couple-details">
+                            <div class="person">
+                                <i class="fas fa-crown"></i>
+                                <h3>Ali Raza</h3>
+                                <p>The loving husband, protector, and best friend. Your strength and kindness inspire everyone around you.</p>
+                            </div>
+                            
+                            <div class="person">
+                                <i class="fas fa-heart"></i>
+                                <h3>Muqaddas Ali</h3>
+                                <p>The beautiful wife, soulmate, and life partner. Your grace and love light up every room you enter.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Photo Gallery Section -->
+                <section class="section">
+                    <h2 class="section-title">Memorable Moments</h2>
+                    <div class="photo-gallery">
+                        <div class="photo-frame">
+                            <img src="/1.JPG" alt="Wedding Day">
+                            <div class="photo-label">The Beautiful Wedding Day</div>
+                        </div>
+                        <div class="photo-frame">
+                            <img src="/2.JPG" alt="Together Forever">
+                            <div class="photo-label">Together in Happiness</div>
+                        </div>
+                        <div class="photo-frame">
+                            <img src="/3.JPG" alt="Celebration">
+                            <div class="photo-label">Joyful Celebrations</div>
+                        </div>
+                        <div class="photo-frame">
+                            <img src="/4.JPG" alt="Love & Laughter">
+                            <div class="photo-label">Love That Grows Stronger</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Poetry Section -->
+                <section class="section">
+                    <h2 class="section-title">Poetry of Love</h2>
+                    <div class="poetry-container">
+                        <div class="poem">
+                            <div class="poem-title">Ali & Muqaddas</div>
+                            <p>Two souls, one destiny,<br>
+                            A love as deep as the sea.<br>
+                            Ali and Muqaddas, hand in hand,<br>
+                            Together they make a perfect stand.</p>
+                            <p>Through every season, come what may,<br>
+                            Their love grows stronger day by day.<br>
+                            A bond so pure, a connection so true,<br>
+                            My heartfelt wishes to both of you.</p>
+                        </div>
+                        
+                        <div class="poem">
+                            <div class="poem-title">Eternal Bond</div>
+                            <p>Like the sun that brightens the day,<br>
+                            Your love shows the beautiful way.<br>
+                            Ali, with strength and care so deep,<br>
+                            Muqaddas, promises you always keep.</p>
+                            <p>May Allah bless this sacred tie,<br>
+                            With happiness that reaches the sky.<br>
+                            Years may pass, but your love will stay,<br>
+                            Growing more beautiful every day.</p>
+                        </div>
+                        
+                        <div class="poem">
+                            <div class="poem-title">A Beautiful Journey</div>
+                            <p>From the moment you said "Qubool Hai",<br>
+                            Your hearts embarked on a beautiful way.<br>
+                            Laughter shared and tears wiped away,<br>
+                            Building memories that will forever stay.</p>
+                            <p>May your life be filled with blessings and grace,<br>
+                            And a love that time cannot erase.<br>
+                            Happy Anniversary to this special pair,<br>
+                            A couple beyond compare.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Prayers Section -->
+                <section class="section">
+                    <h2 class="section-title">Blessings & Duas</h2>
+                    <div class="prayers-container">
+                        <div class="prayer">
+                            <i class="fas fa-hands-praying"></i>
+                            <h3>Divine Blessings</h3>
+                            <p>May Allah SWT bless your marriage with endless barakah, joy, and prosperity. May your home always be filled with peace, love, and happiness.</p>
+                        </div>
+                        
+                        <div class="prayer">
+                            <i class="fas fa-heart"></i>
+                            <h3>Everlasting Love</h3>
+                            <p>May your love for each other continue to blossom and bring happiness to everyone around you. May you always find comfort and strength in each other's arms.</p>
+                        </div>
+                        
+                        <div class="prayer">
+                            <i class="fas fa-star-and-crescent"></i>
+                            <h3>Health & Happiness</h3>
+                            <p>Praying for your good health, success in all endeavors, and a lifetime of beautiful moments together.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Surprises Section -->
+                <section class="section">
+                    <h2 class="section-title">Special Surprises</h2>
+                    <div class="surprises-container">
+                        <div class="surprise" onclick="toggleSurprise(this)">
+                            <i class="fas fa-gift"></i>
+                            <h3>Virtual Gift</h3>
+                            <p>Click to reveal your special anniversary gift!</p>
+                            <div class="surprise-content">
+                                <p>A romantic dinner at a luxury restaurant has been arranged for you both this weekend! Enjoy your special time together with fine dining and beautiful ambiance. And the payment for this arrangement will be made by Brother Ali.</p>
+                                <div style="margin-top: 15px; background: rgba(255, 215, 0, 0.1); padding: 15px; border-radius: 10px; border-left: 4px solid #ffd700;">
+                                    <i class="fas fa-calendar-alt"></i> Reservation: Decided by Ali
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="surprise" onclick="toggleSurprise(this)">
+                            <i class="fas fa-music"></i>
+                            <h3>Your Special Song</h3>
+                            <p>Click to play your special anniversary song!</p>
+                            <div class="surprise-content">
+                                <p>Listen to this beautiful song dedicated to Ali Raza & Muqaddas Ali on their special day!</p>
+                                
+                                <!-- Audio Player -->
+                                <div class="audio-player" id="audioPlayer">
+                                    <div class="player-controls">
+                                        <button class="play-btn" onclick="toggleAudio()">
+                                            <i class="fas fa-play" id="audioIcon"></i>
+                                        </button>
+                                        <div class="progress-bar" onclick="seekAudio(event)">
+                                            <div class="progress" id="audioProgress"></div>
+                                        </div>
+                                    </div>
+                                    <div class="time-display">
+                                        <span id="currentTime">0:00</span>
+                                        <span id="duration">0:00</span>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-top: 15px; font-size: 0.9rem; color: #aaa;">
+                                    <i class="fas fa-info-circle"></i> Song will play in background
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="surprise" onclick="toggleSurprise(this)">
+                            <i class="fas fa-camera"></i>
+                            <h3>Memory Video</h3>
+                            <p>Click to watch your special anniversary video!</p>
+                            <div class="surprise-content">
+                                <p>Watch this beautiful video message created specially for your anniversary!</p>
+                                
+                                <!-- Video Container -->
+                                <div class="video-container" id="videoContainer">
+                                    <video controls id="anniversaryVideo">
+                                        <!-- APNI VIDEO YAHAN ADD KAREIN -->
+                                        <source src="/22.mp4" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                                
+                                <button onclick="playVideo()" style="background:linear-gradient(45deg, #ff69b4, #ff1493); color:white; border:none; padding:12px 25px; border-radius:50px; margin-top:15px; cursor:pointer; font-weight:bold; font-size:1.1rem;">
+                                    <i class="fas fa-play"></i> Play Anniversary Video
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <footer>
+                <div class="heart-beat">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="final-message">
+                    Wishing you countless more years of love, laughter, and happiness together!
+                </div>
+                <p style="font-size: 1.2rem; margin: 20px 0;">May your bond grow stronger with each passing day</p>
+                <p style="color: #aaa;">Made with ❤️ for Ali Raza & Muqaddas Ali's Anniversary</p>
+                
+                <div class="password-hint">
+                    <i class="fas fa-info-circle"></i> This website is password protected with your special code and i deleted this site after 24 hour for secaurity, if you find any mistke in this site please guid me (Your little brother Muneeb)
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="anniversaryAudio" preload="metadata">
+        <!-- APNA AUDIO SONG YAHAN ADD KAREIN -->
+        <source src="/21.m4a" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // Password Protection
+        const CORRECT_PASSWORD = "alikijanmuqaddas";
+        
+        function checkPassword() {
+            const passwordInput = document.getElementById('passwordInput');
+            const errorMessage = document.getElementById('errorMessage');
+            const passwordScreen = document.getElementById('passwordScreen');
+            const mainWebsite = document.getElementById('mainWebsite');
+            
+            if (passwordInput.value === CORRECT_PASSWORD) {
+                // Correct password
+                passwordScreen.style.display = 'none';
+                mainWebsite.style.display = 'block';
+                document.title = "Happy Anniversary Ali Raza & Muqaddas Ali";
+                
+                // Initialize website after password is entered
+                initWebsite();
+            } else {
+                // Wrong password
+                errorMessage.style.display = 'block';
+                passwordInput.style.borderColor = '#ff6b6b';
+                passwordInput.style.boxShadow = '0 0 15px rgba(255, 107, 107, 0.5)';
+                passwordInput.value = '';
+                passwordInput.focus();
+                
+                // Shake animation
+                passwordScreen.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    passwordScreen.style.animation = '';
+                }, 500);
+            }
+        }
+        
+        // Enter key support for password
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+        
+        // Shake animation for wrong password
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Audio Player Variables
+        let audio = document.getElementById('anniversaryAudio');
+        let isPlaying = false;
+        let audioIcon = document.getElementById('audioIcon');
+        let audioProgress = document.getElementById('audioProgress');
+        let currentTimeDisplay = document.getElementById('currentTime');
+        let durationDisplay = document.getElementById('duration');
+        
+        // Video Variables
+        let video = document.getElementById('anniversaryVideo');
+        
+        // Website functions
+        function initWebsite() {
+            createHearts();
+            initImageSlider();
+            
+            // Auto-open first surprise after 3 seconds
+            setTimeout(() => {
+                document.querySelector('.surprise').click();
+            }, 3000);
+            
+            // Initialize audio player
+            initAudioPlayer();
+        }
+        
+        // Create floating hearts
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            for (let i = 0; i < 80; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.color = i % 3 === 0 ? '#ff69b4' : (i % 3 === 1 ? '#ffd700' : '#ff1493');
+                container.appendChild(heart);
+            }
+        }
+        
+        // Toggle surprise content
+        function toggleSurprise(element) {
+            // Close other surprises
+            document.querySelectorAll('.surprise').forEach(s => {
+                if (s !== element) {
+                    s.classList.remove('active');
+                }
+            });
+            
+            // Toggle current surprise
+            element.classList.toggle('active');
+            
+            // Add confetti effect
+            if (element.classList.contains('active')) {
+                createConfetti();
+            }
+        }
+        
+        // Audio Player Functions
+        function initAudioPlayer() {
+            // Update duration display
+            audio.addEventListener('loadedmetadata', function() {
+                const duration = audio.duration;
+                durationDisplay.textContent = formatTime(duration);
+            });
+            
+            // Update progress bar while playing
+            audio.addEventListener('timeupdate', function() {
+                const currentTime = audio.currentTime;
+                const duration = audio.duration;
+                
+                // Update progress bar
+                const progressPercent = (currentTime / duration) * 100;
+                audioProgress.style.width = progressPercent + '%';
+                
+                // Update time display
+                currentTimeDisplay.textContent = formatTime(currentTime);
+            });
+            
+            // When audio ends
+            audio.addEventListener('ended', function() {
+                audioIcon.className = 'fas fa-play';
+                isPlaying = false;
+                audioProgress.style.width = '0%';
+                currentTimeDisplay.textContent = '0:00';
+            });
+        }
+        
+        function toggleAudio() {
+            if (isPlaying) {
+                // Pause audio
+                audio.pause();
+                audioIcon.className = 'fas fa-play';
+            } else {
+                // Play audio
+                audio.play();
+                audioIcon.className = 'fas fa-pause';
+                createConfetti(); // Add confetti when song starts
+            }
+            isPlaying = !isPlaying;
+        }
+        
+        function seekAudio(event) {
+            const progressBar = event.currentTarget;
+            const clickPosition = event.offsetX;
+            const progressBarWidth = progressBar.clientWidth;
+            const percentage = clickPosition / progressBarWidth;
+            
+            // Set audio current time
+            audio.currentTime = percentage * audio.duration;
+            
+            // Update progress bar
+            audioProgress.style.width = (percentage * 100) + '%';
+        }
+        
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+        
+        // Video Player Function
+        function playVideo() {
+            const videoContainer = document.getElementById('videoContainer');
+            videoContainer.style.display = 'block';
+            
+            // Play the video
+            video.play();
+            
+            // Add visual effect
+            createConfetti();
+        }
+        
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#ff69b4', '#ffd700', '#ff1493', '#00ffff', '#7cfc00'];
+            const confettiContainer = document.getElementById('heartsContainer');
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('heart');
+                confetti.innerHTML = ['❤', '★', '✦', '❁', '❣'][Math.floor(Math.random() * 5)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                confetti.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                confettiContainer.appendChild(confetti);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+        }
+        
+        // Create image slider for photos
+        function initImageSlider() {
+            const images = document.querySelectorAll('.photo-frame img');
+            let currentIndex = 0;
+            
+            setInterval(() => {
+                images.forEach(img => {
+                    img.style.transform = 'scale(1)';
+                });
+                
+                currentIndex = (currentIndex + 1) % images.length;
+                images[currentIndex].style.transform = 'scale(1.1)';
+            }, 4000);
+        }
+        
+        // Add click effect to photos
+        document.addEventListener('DOMContentLoaded', function() {
+            // This will run when main website is loaded
+            document.querySelectorAll('.photo-frame').forEach(frame => {
+                frame.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 300);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
